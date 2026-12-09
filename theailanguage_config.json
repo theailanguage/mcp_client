@@ -22,6 +22,13 @@
                 "--rm",
                 "mcp_fetch_server_test"
             ]
+        },
+        "floo": {
+            "url": "https://api.getfloo.com/mcp",
+            "transport": "streamable-http",
+            "headers": {
+                "Authorization": "Bearer ${FLOO_KEY}"
+            }
         }
     }
 }
