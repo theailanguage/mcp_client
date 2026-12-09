@@ -9,7 +9,7 @@ Happy building, and don’t forget to subscribe!
 
 ## MCP Client Options
 
-This repository includes **four MCP client options** for various use cases:
+This repository includes **five MCP client options** for various use cases:
 
 | Option | Client Script | LangChain | Config Support | Transport | Tutorial |
 |--------|-------------------------------|------------|----------------|-----------|----------|
@@ -17,6 +17,7 @@ This repository includes **four MCP client options** for various use cases:
 | 2 | `langchain_mcp_client.py` | ✅ | ❌ | STDIO | [LangChain Client](https://youtu.be/hccNm88bk6w) |
 | 3 | `langchain_mcp_client_wconfig.py` | ✅ | ✅ | STDIO | [Multi-Server](https://youtu.be/nCnBWVv2uTA) |
 | 4 | `client_sse.py` | ❌ | ❌ | SSE (Loca & Web) | [SSE Client](https://youtu.be/s0YJNcT1XMA) |
+| 5 | `client_floo.py` | ❌ | ❌ | Streamable HTTP (Remote) | Floo example below |
 
 If you want to add or reuse MCP Servers, check out [the MCP Servers repo](https://github.com/modelcontextprotocol/servers).
 
@@ -40,6 +41,11 @@ Choose the appropriate command for your preferred client:
 - **LangChain STDIO** — `uv run langchain_mcp_client.py path/to/server.py`
 - **LangChain Multi-Server STDIO** — `uv run langchain_mcp_client_wconfig.py path/to/config.json`
 - **SSE Client** — `uv run client_sse.py sse_server_url`
+- **Floo Client (remote Streamable HTTP)** — `uv run client_floo.py`
+
+#### Floo example
+
+[Floo](https://getfloo.com/docs/guides/mcp) lets you build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Its remote MCP server is at `https://api.getfloo.com/mcp`. Set `FLOO_KEY` to your Floo API key in `.env` (alongside `GEMINI_API_KEY`), then run `uv run client_floo.py` and try a query like "List my Floo apps". The same server is also listed as `floo` in `theailanguage_config.json`, with the key sent as an `Authorization: Bearer ${FLOO_KEY}` header.
 
 ### Project Structure
 
@@ -49,6 +55,7 @@ mcp-client-gemini/
 ├── langchain_mcp_client.py         # LangChain + Gemini
 ├── langchain_mcp_client_wconfig.py # LangChain + config.json (multi-server)
 ├── client_sse.py                   # SSE transport client (local or remote)
+├── client_floo.py                  # Floo remote server (Streamable HTTP)
 ├── .env                            # API key environment file
 ├── README.md                       # Project documentation
 ├── requirements.txt                # Dependency list
